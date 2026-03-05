@@ -1,0 +1,23 @@
+name: ArmorStandUtils
+version: '${version}'
+main: com.github.lukesky19.armorstandutils.ArmorStandUtils
+api-version: '1.21'
+depend: [SkyLib]
+softdepend: [BentoBox]
+
+permissions:
+    armorstand.commands.armorstand:
+        description: The base command permission.
+        default: op
+    armorstand.commands.armorstand.help:
+        description: The permission to use the help command.
+        default: op
+    armorstand.commands.armorstand.toggle:
+        description: The permission to use the toggle command.
+        default: op
+    armorstand.commands.armorstand.toggle.arms:
+        description: The permission to use the toggle arms command.
+        default: op
+    armorstand.commands.armorstand.toggle.plate:
+        description: The permission to use the toggle plate command.
+        default: op

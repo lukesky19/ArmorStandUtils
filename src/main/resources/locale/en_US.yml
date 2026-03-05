@@ -1,0 +1,14 @@
+version: 1
+prefix: "<green><bold>ArmorStandUtils</bold></green><gray> ▪ </gray>"
+help:
+    - "<green>ArmorStandUtils is developed by <white><bold>lukeskywlker19</bold></white>.</green>"
+    - "<green>Source code is released on GitHub: <click:OPEN_URL:https://github.com/lukesky19><yellow><underlined><bold>https://github.com/lukesky19</bold></underlined></yellow></click></green>"
+    - " "
+    - "<green><bold>List of Commands:</bold></green>"
+    - "<white>/</white><aqua>armorstand</aqua> <yellow>toggle arms</yellow>"
+    - "<white>/</white><aqua>armorstand</aqua> <yellow>toggle plate</yellow>"
+    - "<white>/</white><aqua>armorstand</aqua> <yellow>reload</yellow>"
+no-armor-stand-found: "<red>No armor stand targeted within 3 blocks.</red>"
+not-allowed: "<red>You are not allowed to modify armor stands here.</red>"
+toggled-arms: "<green>Toggled armor stand's arms.</green>"
+toggled-plate: "<green>Toggled armor stand's base plate.</green>"
