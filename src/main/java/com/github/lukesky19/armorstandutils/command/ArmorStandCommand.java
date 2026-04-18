@@ -21,7 +21,7 @@ import com.github.lukesky19.armorstandutils.integration.BentoBoxHook;
 import com.github.lukesky19.armorstandutils.integration.HookManager;
 import com.github.lukesky19.armorstandutils.locale.Locale;
 import com.github.lukesky19.armorstandutils.locale.LocaleManager;
-import com.github.lukesky19.skylib.api.adventure.AdventureUtil;
+import com.github.lukesky19.skylib.common.api.adventure.AdventureUtility;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
@@ -69,7 +69,7 @@ public class ArmorStandCommand {
                     Player player = (Player) ctx.getSource().getSender();
 
                     for(String msg : locale.help()) {
-                        player.sendMessage(AdventureUtil.deserialize(msg));
+                        player.sendMessage(AdventureUtility.deserialize(msg));
                     }
 
                     return 1;
@@ -86,7 +86,7 @@ public class ArmorStandCommand {
                             Entity entity = player.getTargetEntity(3);
 
                             if(!(entity instanceof ArmorStand armorStand)) {
-                                player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.noArmorStandFound()));
+                                player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.noArmorStandFound()));
                                 return 0;
                             }
 
@@ -95,7 +95,7 @@ public class ArmorStandCommand {
                                 if(user != null) {
                                     Optional<Island> optionalIsland = bentoBoxHook.getIslandAtLocation(armorStand.getLocation());
                                     if(optionalIsland.isEmpty() || !optionalIsland.get().isAllowed(user, Flags.ARMOR_STAND)) {
-                                        player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.notAllowed()));
+                                        player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.notAllowed()));
                                         return 0;
                                     }
                                 }
@@ -103,7 +103,7 @@ public class ArmorStandCommand {
 
                             armorStand.setArms(!armorStand.hasArms());
 
-                            player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.toggledArms()));
+                            player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.toggledArms()));
 
                             return 1;
                         })
@@ -118,7 +118,7 @@ public class ArmorStandCommand {
                             Entity entity = player.getTargetEntity(3);
 
                             if(!(entity instanceof ArmorStand armorStand)) {
-                                player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.noArmorStandFound()));
+                                player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.noArmorStandFound()));
                                 return 0;
                             }
 
@@ -127,7 +127,7 @@ public class ArmorStandCommand {
                                 if(user != null) {
                                     Optional<Island> optionalIsland = bentoBoxHook.getIslandAtLocation(armorStand.getLocation());
                                     if(optionalIsland.isEmpty() || !optionalIsland.get().isAllowed(user, Flags.ARMOR_STAND)) {
-                                        player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.notAllowed()));
+                                        player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.notAllowed()));
                                         return 0;
                                     }
                                 }
@@ -135,7 +135,7 @@ public class ArmorStandCommand {
 
                             armorStand.setBasePlate(!armorStand.hasBasePlate());
 
-                            player.sendMessage(AdventureUtil.deserialize(locale.prefix() + locale.toggledPlate()));
+                            player.sendMessage(AdventureUtility.deserialize(locale.prefix() + locale.toggledPlate()));
 
                             return 1;
                         })

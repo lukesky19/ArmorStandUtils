@@ -17,9 +17,9 @@
 */
 package com.github.lukesky19.armorstandutils.settings;
 
-import com.github.lukesky19.skylib.api.adventure.AdventureUtil;
-import com.github.lukesky19.skylib.api.common.abstracts.SkyPlugin;
-import com.github.lukesky19.skylib.api.common.abstracts.config.SimpleConfigManager;
+import com.github.lukesky19.skylib.common.api.adventure.AdventureUtility;
+import com.github.lukesky19.skylib.common.api.configuration.abstracts.SimpleConfigManager;
+import com.github.lukesky19.skylib.common.api.plugin.ISkyPlugin;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -32,10 +32,10 @@ import java.nio.file.Path;
 public class SettingsManager extends SimpleConfigManager<Settings> {
     /**
      * Constructor
-     * @param plugin A {@link SkyPlugin}.
+     * @param plugin A {@link ISkyPlugin}.
      */
-    public SettingsManager(@NonNull SkyPlugin plugin) {
-        super(plugin, Path.of(plugin.getDataFolder() + File.separator + "settings.yml"), Settings.class);
+    public SettingsManager(@NonNull ISkyPlugin plugin) {
+        super(plugin, Path.of(plugin.getDirectoryPath() + File.separator + "settings.yml"), Settings.class);
     }
 
     @Override
@@ -48,8 +48,8 @@ public class SettingsManager extends SimpleConfigManager<Settings> {
         if(configuration == null) return false;
 
         if(configuration.locale() == null) {
-            logger.error(AdventureUtil.deserialize("Your settings.yml is missing a defined locale."));
-            logger.info(AdventureUtil.deserialize("You can regenerate your settings file by deleting it or defining the locale to use to resolve the issue."));
+            logger.error(AdventureUtility.plain("Your settings.yml is missing a defined locale."));
+            logger.info(AdventureUtility.plain("You can regenerate your settings file by deleting it or defining the locale to use to resolve the issue."));
 
             return false;
         }
@@ -58,7 +58,7 @@ public class SettingsManager extends SimpleConfigManager<Settings> {
     }
 
     @Override
-    public void saveBundledConfig() {
+    public void saveDefaultConfiguration() {
         plugin.saveResource("settings.yml", false);
     }
 }

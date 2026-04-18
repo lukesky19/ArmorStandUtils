@@ -21,8 +21,8 @@ import com.github.lukesky19.armorstandutils.command.ArmorStandCommand;
 import com.github.lukesky19.armorstandutils.integration.HookManager;
 import com.github.lukesky19.armorstandutils.locale.LocaleManager;
 import com.github.lukesky19.armorstandutils.settings.SettingsManager;
-import com.github.lukesky19.skylib.api.adventure.AdventureUtil;
-import com.github.lukesky19.skylib.api.common.abstracts.SkyPlugin;
+import com.github.lukesky19.skylib.common.api.adventure.AdventureUtility;
+import com.github.lukesky19.skylib.paper.api.plugin.SkyPlugin;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
@@ -69,17 +69,17 @@ public final class ArmorStandUtils extends SkyPlugin {
     private boolean checkSkyLibVersion() {
         PluginManager pluginManager = this.getServer().getPluginManager();
         Plugin skyLib = pluginManager.getPlugin("SkyLib");
-        if (skyLib != null) {
+        if(skyLib != null && skyLib.isEnabled()) {
             String version = skyLib.getPluginMeta().getVersion();
             String[] splitVersion = version.split("\\.");
-            int second = Integer.parseInt(splitVersion[1]);
+            int first = Integer.parseInt(splitVersion[0]);
 
-            if(second >= 5) {
+            if(first >= 2) {
                 return true;
             }
         }
 
-        this.getComponentLogger().error(AdventureUtil.deserialize("SkyLib Version 1.5.0.0 or newer is required to run this plugin."));
+        this.getComponentLogger().error(AdventureUtility.plain("SkyLib Version 2.0.0.0 or newer is required to run this plugin."));
         this.getServer().getPluginManager().disablePlugin(this);
         return false;
     }
